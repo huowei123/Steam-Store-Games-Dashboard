@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Steam Store Games Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --ink: #1f2933;
+      --muted: #617080;
+      --line: #d8dee8;
+      --blue: #2563eb;
+      --green: #059669;
+      --red: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    header {
+      padding: 30px 36px 24px;
+      background: #111827;
+      color: #ffffff;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      letter-spacing: 0;
+    }
+    header .course {
+      margin: 0 0 6px;
+      color: #e5e7eb;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    header p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .metric, section {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .metric {
+      padding: 16px;
+    }
+    .metric .label {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .metric .value {
+      font-size: 26px;
+      font-weight: 700;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    section {
+      padding: 18px;
+      min-width: 0;
+    }
+    section h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+    }
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      height: 320px;
+    }
+    .chart-wrap.compact {
+      height: 340px;
+    }
+    .chart-wrap.wide {
+      height: 340px;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 8px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .full {
+      grid-column: 1 / -1;
+    }
+    @media (max-width: 820px) {
+      header { padding: 24px 18px 16px; }
+      main { padding: 16px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Steam Store Games Dashboard</h1>
+    <div class="course">2026 Big Data Application Cases and Practices Final Project</div>
+    <p>Completed by Team 6 | Dataset: Steam Store Games</p>
+  </header>
+  <main>
+    <div class="metrics">
+      <div class="metric"><div class="label">Games</div><div class="value">27,075</div></div>
+      <div class="metric"><div class="label">Year Range</div><div class="value">1997-2019</div></div>
+      <div class="metric"><div class="label">Average Price</div><div class="value">$6.08</div></div>
+      <div class="metric"><div class="label">Average Positive Rate</div><div class="value">71.45%</div></div>
+    </div>
+    <div class="grid">
+      <section class="full">
+        <h2>Game Releases by Year</h2>
+        <div class="chart-wrap wide">
+          <canvas id="trendChart"></canvas>
+        </div>
+      </section>
+      <section>
+        <h2>Top Genres</h2>
+        <div class="chart-wrap compact">
+          <canvas id="genreChart"></canvas>
+        </div>
+      </section>
+      <section>
+        <h2>Price Segments</h2>
+        <div class="chart-wrap compact">
+          <canvas id="priceChart"></canvas>
+        </div>
+      </section>
+      <section class="full">
+        <h2>High-Confidence Top-Rated Games</h2>
+        <table><thead><tr><th>name</th><th>release_year</th><th>developer</th><th>total_ratings</th><th>positive_rate</th><th>owners</th></tr></thead><tbody><tr><td>Portal 2</td><td>2011</td><td>Valve</td><td>140111</td><td>98.65%</td><td>10000000-20000000</td></tr><tr><td>Factorio</td><td>2016</td><td>Wube Software LTD.</td><td>48641</td><td>98.51%</td><td>1000000-2000000</td></tr><tr><td>One Finger Death Punch</td><td>2014</td><td>Silver Dollar Games</td><td>14437</td><td>98.23%</td><td>500000-1000000</td></tr><tr><td>Iron Snout</td><td>2016</td><td>SnoutUp</td><td>14166</td><td>98.04%</td><td>1000000-2000000</td></tr><tr><td>OneShot</td><td>2016</td><td>Little Cat Feet</td><td>11205</td><td>98.04%</td><td>200000-500000</td></tr><tr><td>A Hat in Time</td><td>2017</td><td>Gears for Breakfast</td><td>14311</td><td>97.96%</td><td>200000-500000</td></tr><tr><td>Portal</td><td>2007</td><td>Valve</td><td>52881</td><td>97.96%</td><td>10000000-20000000</td></tr><tr><td>RimWorld</td><td>2018</td><td>Ludeon Studios</td><td>39413</td><td>97.83%</td><td>1000000-2000000</td></tr><tr><td>Eternal Senia</td><td>2015</td><td>Holy Priest</td><td>10333</td><td>97.8%</td><td>500000-1000000</td></tr><tr><td>The Witcher® 3: Wild Hunt</td><td>2015</td><td>CD PROJEKT RED</td><td>207728</td><td>97.69%</td><td>5000000-10000000</td></tr></tbody></table>
+      </section>
+      <section class="full">
+        <h2>Developers with Strong User Reception</h2>
+        <table><thead><tr><th>developer</th><th>game_count</th><th>total_ratings</th><th>avg_positive_rate</th></tr></thead><tbody><tr><td>Blam! Games</td><td>5</td><td>7</td><td>100.0</td></tr><tr><td>EleFun Games</td><td>9</td><td>16</td><td>97.78</td></tr><tr><td>VisualArts/Key</td><td>7</td><td>5467</td><td>96.73</td></tr><tr><td>Nickervision Studios</td><td>8</td><td>8287</td><td>96.65</td></tr><tr><td>Crankage Games</td><td>5</td><td>466</td><td>96.26</td></tr><tr><td>Fallen Tree Games Ltd</td><td>6</td><td>507</td><td>96.25</td></tr><tr><td>NEKO WORKs</td><td>6</td><td>48998</td><td>95.84</td></tr><tr><td>07th Expansion</td><td>9</td><td>2831</td><td>95.8</td></tr><tr><td>Andy Jurko</td><td>14</td><td>61</td><td>95.51</td></tr><tr><td>Oh, a Rock! Studios</td><td>5</td><td>138</td><td>95.0</td></tr></tbody></table>
+      </section>
+    </div>
+  </main>
+  <script>
+    const trend = [{"release_year": 1997, "game_count": 1}, {"release_year": 1998, "game_count": 1}, {"release_year": 1999, "game_count": 2}, {"release_year": 2000, "game_count": 2}, {"release_year": 2001, "game_count": 4}, {"release_year": 2002, "game_count": 1}, {"release_year": 2003, "game_count": 3}, {"release_year": 2004, "game_count": 6}, {"release_year": 2005, "game_count": 6}, {"release_year": 2006, "game_count": 48}, {"release_year": 2007, "game_count": 93}, {"release_year": 2008, "game_count": 145}, {"release_year": 2009, "game_count": 305}, {"release_year": 2010, "game_count": 238}, {"release_year": 2011, "game_count": 239}, {"release_year": 2012, "game_count": 320}, {"release_year": 2013, "game_count": 418}, {"release_year": 2014, "game_count": 1555}, {"release_year": 2015, "game_count": 2597}, {"release_year": 2016, "game_count": 4361}, {"release_year": 2017, "game_count": 6357}, {"release_year": 2018, "game_count": 8160}, {"release_year": 2019, "game_count": 2213}];
+    const genres = [{"genre": "Indie", "game_count": 19421}, {"genre": "Action", "game_count": 11903}, {"genre": "Casual", "game_count": 10210}, {"genre": "Adventure", "game_count": 10032}, {"genre": "Strategy", "game_count": 5247}, {"genre": "Simulation", "game_count": 5194}, {"genre": "RPG", "game_count": 4311}, {"genre": "Early Access", "game_count": 2954}, {"genre": "Free to Play", "game_count": 1704}, {"genre": "Sports", "game_count": 1322}, {"genre": "Racing", "game_count": 1024}, {"genre": "Violent", "game_count": 843}];
+    const priceSegments = [{"price_segment": "Free", "game_count": 2560, "avg_positive_rate_pct": 71.91, "avg_playtime": 463.13}, {"price_segment": "0-5", "game_count": 13286, "avg_positive_rate_pct": 68.44, "avg_playtime": 58.62}, {"price_segment": "5-10", "game_count": 6303, "avg_positive_rate_pct": 74.48, "avg_playtime": 87.97}, {"price_segment": "10-20", "game_count": 4001, "avg_positive_rate_pct": 75.76, "avg_playtime": 193.5}, {"price_segment": "20-40", "game_count": 810, "avg_positive_rate_pct": 74.24, "avg_playtime": 757.72}, {"price_segment": "40+", "game_count": 115, "avg_positive_rate_pct": 73.07, "avg_playtime": 1296.84}];
+
+    new Chart(document.getElementById('trendChart'), {
+      type: 'line',
+      data: {
+        labels: trend.map(d => d.release_year),
+        datasets: [{
+          label: 'Games',
+          data: trend.map(d => d.game_count),
+          borderColor: '#2563eb',
+          backgroundColor: 'rgba(37, 99, 235, 0.12)',
+          fill: true,
+          tension: 0.25
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          x: {
+            ticks: {
+              maxTicksLimit: 12
+            }
+          },
+          y: {
+            beginAtZero: true,
+            ticks: {
+              precision: 0
+            }
+          }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('genreChart'), {
+      type: 'bar',
+      data: {
+        labels: genres.map(d => d.genre),
+        datasets: [{
+          label: 'Games',
+          data: genres.map(d => d.game_count),
+          backgroundColor: '#059669',
+          maxBarThickness: 18,
+          categoryPercentage: 0.72,
+          barPercentage: 0.9
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: {
+          padding: {
+            right: 12
+          }
+        },
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          x: {
+            beginAtZero: true,
+            ticks: {
+              precision: 0
+            }
+          },
+          y: {
+            ticks: {
+              autoSkip: false
+            }
+          }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('priceChart'), {
+      data: {
+        labels: priceSegments.map(d => d.price_segment),
+        datasets: [
+          {
+            type: 'bar',
+            label: 'Games',
+            data: priceSegments.map(d => d.game_count),
+            backgroundColor: '#2563eb',
+            yAxisID: 'yGames',
+            order: 2,
+            maxBarThickness: 42,
+            categoryPercentage: 0.7,
+            barPercentage: 0.78
+          },
+          {
+            type: 'line',
+            label: 'Avg Positive Rate (%)',
+            data: priceSegments.map(d => d.avg_positive_rate_pct),
+            borderColor: '#dc2626',
+            backgroundColor: '#dc2626',
+            borderWidth: 4,
+            pointRadius: 4,
+            pointHoverRadius: 5,
+            pointBackgroundColor: '#dc2626',
+            pointBorderColor: '#ffffff',
+            pointBorderWidth: 2,
+            tension: 0.25,
+            yAxisID: 'yRate',
+            order: 1
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'top'
+          }
+        },
+        scales: {
+          x: {
+            offset: true,
+            ticks: {
+              maxRotation: 0,
+              minRotation: 0
+            }
+          },
+          yGames: {
+            type: 'linear',
+            position: 'left',
+            beginAtZero: true,
+            ticks: {
+              precision: 0
+            },
+            title: {
+              display: true,
+              text: 'Number of Games'
+            }
+          },
+          yRate: {
+            type: 'linear',
+            position: 'right',
+            min: 0,
+            max: 100,
+            grid: {
+              drawOnChartArea: false
+            },
+            title: {
+              display: true,
+              text: 'Avg Positive Rate (%)'
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
